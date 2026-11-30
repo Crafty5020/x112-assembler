@@ -1,0 +1,6 @@
+[package]
+name = "spec112"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]

@@ -1,0 +1,11 @@
+[workspace]
+name = "x112-assembler"
+members = [
+    "spec112",
+    "asm112",
+    "ld112",
+]
+
+[workspace.package]
+version = "0.0.1-pre-alpha"
+edition = "2024"

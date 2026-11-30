@@ -1,0 +1,8 @@
+[package]
+name = "ld112"
+version.workspace = true
+edition.workspace = true
+description = "x112 Architecture Linker"
+
+[dependencies]
+spec112 = { path = "../spec112" }

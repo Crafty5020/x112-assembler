@@ -1,0 +1,9 @@
+[package]
+name = "asm112"
+version.workspace = true
+edition.workspace = true
+description = "x112 Architecture Assembler"
+
+[dependencies]
+spec112 = { path = "../spec112" }
+clap = { version = "4.6.10", features = ["derive"] }
