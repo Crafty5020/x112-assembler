@@ -1,0 +1,18 @@
+                                x112 Assembler & Linker Toolchain
+                    Copyright (C) 2026 @Crafty5020 (Francisco J. García Piñero)
+
+==========================================================================================================
+1. SOFTWARE LICENSE (Apache License 2.0)
+==========================================================================================================
+The source code for the x112 assembler (asm112), linker (ld112) and supporting software utilities in this repository are under the Apache License, Version 2.0.
+
+See the 'LICENSE' file under the root of this repository for the full license. Any redistribution of this software must retain this NOTICE, and LICENSE files and document any modification made to the files.
+
+==========================================================================================================
+2. x112 ARCHITECTURE AND TRADEMARK OWNERSHIP (ALL RIGHTS RESERVED)
+==========================================================================================================
+The "x112" name, logo, branding, instruction set architecture (ISA), opcode/register specifications and hardware design are the exclusive intellectual property of @Crafty5020 (Francisco J. García Piñero). All rights reserved.
+
+The Apache License 2.0 solely applies to the toolchain software code in this repository and does NOT grant any right, license or permission to:
+    - Claim ownership over the x112 architecture or specifications
+    - Use the "x112" name or trademark to market or sell third-party hardware, silicon, emulators or derivative architectures without written permission.
