@@ -1,5 +1,5 @@
 [workspace]
-name = "x112-assembler"
+resolver = "3"
 members = [
     "spec112",
     "asm112",
@@ -9,3 +9,4 @@ members = [
 [workspace.package]
 version = "0.0.1-pre-alpha"
 edition = "2024"
+

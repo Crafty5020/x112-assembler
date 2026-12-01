@@ -1,6 +1,6 @@
-mod assembly_parser;
+mod tokenizer;
 
-use assembly_parser::{AssemblyParser};
+use tokenizer::{Tokenizer};
 use std::path::PathBuf;
 use clap::Parser;
 
@@ -9,9 +9,9 @@ fn main() {
     let args = Cli::parse();
 
     // Parse Input Files
-    let mut parser = AssemblyParser::default();
+    let mut parser = Tokenizer::default();
     for i in args.inputs {
-        parser.parse_file(&i);
+        parser.tokenize_file(&i);
     }
 }
 

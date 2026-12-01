@@ -1,3 +1,10 @@
+
+
+/*HELLO,
+ ITS ME ITS VERITY
+*/
+
+
 .mode 16
 .section .bss
 
