@@ -1,9 +1,11 @@
 use std::fs;
 use std::path::Path;
 use std::process;
+use regex::Regex;
 #[derive(Debug,Default)]
 pub struct Tokenizer {
-    pub current_input: Option<String>,
+    current_input: Option<String>,
+    pos: usize,
 }
 impl Tokenizer {
     // Read file and pass it to parse_program()
@@ -24,19 +26,31 @@ impl Tokenizer {
     }
 
     fn skip(&mut self) {
-        let _input = self.current_input.as_deref().unwrap_or_else(|| {
+        let input = self.current_input.as_deref().unwrap_or_else(|| {
             eprintln!("\x1b[91mError: Couldn't unwrap to skip whitespace\x1b[0m");
             process::exit(1);
         });
+        let remaining = &input[self.pos..];
 
-        // TODO
-        if remaining.starts_with(char::is_whitespace) {
-            let ws_len = remaining.len() - remaining.trim_start().len();
-            self.pos += ws_len;
-        } else if remaining.starts_with(';') {
-            // Skip comment until newline
-            let end = remaining.find('\n').unwrap_or(remaining.len());
-            self.pos += end;
+        let ws_re = Regex::new(r"^\s+").unwrap();
+        let line_comment_re = Regex::new(r"^(#|//|;)[^\n]*").unwrap();
+        let block_comment_re = Regex::new(r"(?s)^/\*.*?\*/").unwrap();
+
+        loop {
+            if let Some(mat) = ws_re.find(remaining) {
+                self.pos += mat.end();
+                continue;
+            } 
+            if let Some(mat) = line_comment_re.find(remaining) {
+                self.pos += mat.end();
+                continue;
+            }
+            if let Some(mat) = block_comment_re.find(remaining) {
+                self.pos += mat.end();
+                continue;
+            }
+            break;
+        }
 
         println!("{:#?}",self.current_input);
     }

@@ -5,6 +5,7 @@ use std::path::PathBuf;
 use clap::Parser;
 
 fn main() {
+    
     // Parse the args
     let args = Cli::parse();
 
