@@ -4,6 +4,10 @@
  ITS ME ITS VERITY
 */
 
+// LOve you
+# HATE YOu
+; aww
+
 
 .mode 16
 .section .bss

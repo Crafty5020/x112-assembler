@@ -1,11 +1,10 @@
 mod tokenizer;
 
-use tokenizer::{Tokenizer};
-use std::path::PathBuf;
 use clap::Parser;
+use std::path::PathBuf;
+use tokenizer::Tokenizer;
 
 fn main() {
-    
     // Parse the args
     let args = Cli::parse();
 
@@ -25,5 +24,5 @@ struct Cli {
     inputs: Vec<PathBuf>,
 
     #[arg(short, long, default_value_t = false)]
-    verbose: bool
+    verbose: bool,
 }
